@@ -30,6 +30,14 @@ export default function BoneEditor({ frame, onClose }) {
         img.src = frame.dataUrl;
     }, [frame.dataUrl]);
 
+    // Auto-load pre-scanned landmarks if available
+    useEffect(() => {
+        if (frame.landmarks && Array.isArray(frame.landmarks) && frame.landmarks.length > 0) {
+            setLandmarks(frame.landmarks);
+            setOriginalLandmarks(JSON.parse(JSON.stringify(frame.landmarks)));
+        }
+    }, [frame.landmarks]);
+
     // Compute canvas size + scale on resize
     const computeLayout = useCallback(() => {
         const canvas = canvasRef.current;

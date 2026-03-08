@@ -4,6 +4,7 @@ import { calculateFrameCount } from '../utils/videoProcessor';
 export default function FrameExtractor({ videoInfo, onExtract, isExtracting }) {
     const [fps, setFps] = useState(1);
     const [removeBg, setRemoveBg] = useState(false);
+    const [scanBones, setScanBones] = useState(false);
 
     const fpsOptions = [
         { value: 0.5, label: '1 frame every 2 sec' },
@@ -18,6 +19,11 @@ export default function FrameExtractor({ videoInfo, onExtract, isExtracting }) {
     ];
 
     const estimatedFrames = videoInfo ? calculateFrameCount(videoInfo.duration, fps) : 0;
+
+    const extras = [removeBg && 'Remove BG', scanBones && 'Scan Bones'].filter(Boolean);
+    const btnLabel = extras.length > 0
+        ? `Extract Frames (+ ${extras.join(' + ')})`
+        : 'Extract Frames';
 
     return (
         <div className="frame-extractor" id="frame-extractor">
@@ -55,7 +61,7 @@ export default function FrameExtractor({ videoInfo, onExtract, isExtracting }) {
                 </div>
 
                 <div className="control-group">
-                    <label className="control-label">Background</label>
+                    <label className="control-label">Processing Options</label>
                     <label className="toggle-label" id="pre-extract-bg-toggle">
                         <div
                             className={`toggle-switch ${removeBg ? 'active' : ''}`}
@@ -65,16 +71,25 @@ export default function FrameExtractor({ videoInfo, onExtract, isExtracting }) {
                         </div>
                         <span>Remove BG on extract</span>
                     </label>
-                    {removeBg && (
+                    <label className="toggle-label" id="pre-extract-bones-toggle">
+                        <div
+                            className={`toggle-switch ${scanBones ? 'active' : ''}`}
+                            onClick={() => !isExtracting && setScanBones(!scanBones)}
+                        >
+                            <div className="toggle-knob" />
+                        </div>
+                        <span>Scan Bones on extract</span>
+                    </label>
+                    {(removeBg || scanBones) && (
                         <span className="bg-hint">
-                            ⚠ BG removal adds processing time per frame
+                            ⚠ {[removeBg && 'BG removal', scanBones && 'bone scanning'].filter(Boolean).join(' & ')} adds processing time per frame
                         </span>
                     )}
                 </div>
 
                 <button
                     className="btn btn-primary btn-lg"
-                    onClick={() => onExtract(fps, removeBg)}
+                    onClick={() => onExtract(fps, removeBg, scanBones)}
                     disabled={isExtracting || !videoInfo}
                     id="extract-btn"
                 >
@@ -88,7 +103,7 @@ export default function FrameExtractor({ videoInfo, onExtract, isExtracting }) {
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polygon points="5 3 19 12 5 21 5 3" />
                             </svg>
-                            Extract Frames{removeBg ? ' (+ Remove BG)' : ''}
+                            {btnLabel}
                         </>
                     )}
                 </button>

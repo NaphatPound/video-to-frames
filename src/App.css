@@ -489,6 +489,12 @@
   box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
 }
 
+.frame-bone-btn.has-bones {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: var(--accent-green);
+}
+
 .btn-scan-bones {
   background: rgba(6, 182, 212, 0.12);
   border-color: rgba(6, 182, 212, 0.2);

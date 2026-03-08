@@ -58,7 +58,7 @@ export default function FrameCard({ frame, isSelected, onToggle, onView, onScanB
                     <span className="frame-number">#{frame.index + 1}</span>
                 </div>
                 <div className="frame-meta-right">
-                    <button className="frame-bone-btn" onClick={handleBoneClick} title="Scan Bones">
+                    <button className={`frame-bone-btn ${frame.landmarks ? 'has-bones' : ''}`} onClick={handleBoneClick} title={frame.landmarks ? 'Edit Bones' : 'Scan Bones'}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="5" r="3" />
                             <line x1="12" y1="8" x2="12" y2="16" />

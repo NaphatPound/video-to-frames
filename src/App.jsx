@@ -51,7 +51,7 @@ function App() {
     setSelectedIndices(new Set());
   }, []);
 
-  const handleExtract = useCallback(async (fps, removeBg = false) => {
+  const handleExtract = useCallback(async (fps, removeBg = false, scanBones = false) => {
     if (!videoFile) return;
 
     setIsExtracting(true);
@@ -59,13 +59,18 @@ function App() {
     setProgressLabel('Extracting Frames');
     setProgressSublabel('Reading video and capturing frames...');
 
+    // Calculate progress segments
+    const steps = 1 + (removeBg ? 1 : 0) + (scanBones ? 1 : 0);
+    const stepSize = 1 / steps;
+
     try {
       const extracted = await extractFrames(videoFile, fps, (p) => {
-        setProgress(removeBg ? p * 0.4 : p);
+        setProgress(p * stepSize);
         setProgressSublabel(`Captured ${Math.round(p * 100)}% of frames...`);
       });
 
       let finalFrames = extracted;
+      let currentStep = 1;
 
       if (removeBg) {
         setProgressLabel('Removing Backgrounds');
@@ -74,26 +79,46 @@ function App() {
         const { removeBackgroundFromBlob } = await import('./utils/backgroundRemover');
         const processed = [];
 
-        for (let i = 0; i < extracted.length; i++) {
-          setProgress(0.4 + (i / extracted.length) * 0.6);
-          setProgressSublabel(`Removing background: frame ${i + 1} of ${extracted.length}...`);
+        for (let i = 0; i < finalFrames.length; i++) {
+          setProgress(currentStep * stepSize + (i / finalFrames.length) * stepSize);
+          setProgressSublabel(`Removing background: frame ${i + 1} of ${finalFrames.length}...`);
 
           try {
-            const newBlob = await removeBackgroundFromBlob(extracted[i].blob);
+            const newBlob = await removeBackgroundFromBlob(finalFrames[i].blob);
             const dataUrl = URL.createObjectURL(newBlob);
             processed.push({
-              ...extracted[i],
+              ...finalFrames[i],
               blob: newBlob,
               dataUrl,
               bgRemoved: true,
             });
           } catch {
-            // If BG removal fails for a frame, keep original
-            processed.push(extracted[i]);
+            processed.push(finalFrames[i]);
           }
         }
 
         finalFrames = processed;
+        currentStep++;
+      }
+
+      if (scanBones) {
+        setProgressLabel('Scanning Bones');
+        setProgressSublabel('Detecting poses with MediaPipe...');
+
+        const { detectPose } = await import('./utils/poseDetector');
+
+        for (let i = 0; i < finalFrames.length; i++) {
+          setProgress(currentStep * stepSize + (i / finalFrames.length) * stepSize);
+          setProgressSublabel(`Scanning bones: frame ${i + 1} of ${finalFrames.length}...`);
+
+          try {
+            const landmarks = await detectPose(finalFrames[i].blob);
+            finalFrames[i] = { ...finalFrames[i], landmarks };
+          } catch {
+            // No pose detected for this frame, skip
+            finalFrames[i] = { ...finalFrames[i], landmarks: null };
+          }
+        }
       }
 
       setFrames(finalFrames);
