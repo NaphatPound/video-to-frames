@@ -8,7 +8,7 @@ import {
     buildBoneExport,
 } from '../utils/poseDetector';
 
-export default function BoneEditor({ frame, onClose }) {
+export default function BoneEditor({ frame, onClose, onSave }) {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
     const [landmarks, setLandmarks] = useState(null);
@@ -355,6 +355,15 @@ export default function BoneEditor({ frame, onClose }) {
                             </div>
 
                             <hr className="bone-divider" />
+
+                            <button className="btn btn-primary btn-sm" onClick={() => { onSave(landmarks); onClose(); }} id="save-bones-btn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                    <polyline points="17 21 17 13 7 13 7 21" />
+                                    <polyline points="7 3 7 8 15 8" />
+                                </svg>
+                                Save
+                            </button>
 
                             <button className="btn btn-accent btn-sm" onClick={handleExport} id="export-bones-btn">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

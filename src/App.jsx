@@ -194,6 +194,15 @@ function App() {
     setBoneEditorIndex(null);
   }, []);
 
+  const handleSaveBones = useCallback((landmarks) => {
+    if (boneEditorIndex === null) return;
+    setFrames((prev) => {
+      const updated = [...prev];
+      updated[boneEditorIndex] = { ...updated[boneEditorIndex], landmarks };
+      return updated;
+    });
+  }, [boneEditorIndex]);
+
   const handleDownload = useCallback(async () => {
     const selectedFrames = frames.filter((f) => selectedIndices.has(f.index));
     if (selectedFrames.length === 0) return;
@@ -339,6 +348,7 @@ function App() {
         <BoneEditor
           frame={frames[boneEditorIndex]}
           onClose={handleCloseBoneEditor}
+          onSave={handleSaveBones}
         />
       )}
     </div>
