@@ -462,6 +462,200 @@
   font-variant-numeric: tabular-nums;
 }
 
+.frame-meta-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.frame-bone-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: var(--radius-sm);
+  color: var(--accent-cyan);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.frame-bone-btn:hover {
+  background: rgba(6, 182, 212, 0.25);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+.btn-scan-bones {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.2);
+  color: var(--accent-cyan);
+}
+
+.btn-scan-bones:hover:not(:disabled) {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.2);
+}
+
+/* ═══════════ Bone Editor ═══════════ */
+.bone-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  background: var(--bg-primary);
+  animation: fadeIn 0.25s ease;
+}
+
+.bone-sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bone-sidebar-header {
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.bone-sidebar-header h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bone-sidebar-header h3 svg {
+  color: var(--accent-cyan);
+}
+
+.bone-frame-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+.bone-sidebar-actions {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.bone-toggle-row {
+  padding: var(--space-xs) 0;
+}
+
+.bone-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: var(--space-xs) 0;
+}
+
+.bone-joint-list {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.bone-joint-list h4 {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.joint-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.joint-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  transition: background var(--transition-fast);
+  cursor: default;
+}
+
+.joint-item:hover,
+.joint-item.active {
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.joint-name {
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.joint-coords {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.bone-close-btn {
+  margin: var(--space-md) var(--space-lg);
+  justify-content: center;
+}
+
+.bone-canvas-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #0d0d12;
+}
+
+.bone-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.bone-canvas-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  pointer-events: none;
+  gap: var(--space-sm);
+}
+
+.bone-canvas-hint p {
+  font-size: var(--font-size-md);
+}
+
+.bone-canvas-hint .hint-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
 /* ═══════════ Image Lightbox ═══════════ */
 .lightbox-backdrop {
   position: fixed;
@@ -778,6 +972,18 @@
   .lightbox-toolbar {
     flex-direction: column;
     gap: var(--space-sm);
+  }
+
+  .bone-editor-backdrop {
+    flex-direction: column;
+  }
+
+  .bone-sidebar {
+    width: 100%;
+    min-width: auto;
+    max-height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
   }
 }
 

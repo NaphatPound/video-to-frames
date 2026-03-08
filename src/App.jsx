@@ -6,6 +6,7 @@ import FrameGallery from './components/FrameGallery';
 import ToolBar from './components/ToolBar';
 import ProgressOverlay from './components/ProgressOverlay';
 import ImageLightbox from './components/ImageLightbox';
+import BoneEditor from './components/BoneEditor';
 import { getVideoInfo, extractFrames } from './utils/videoProcessor';
 import { removeBackgroundBatch } from './utils/backgroundRemover';
 import { downloadFramesAsZip } from './utils/zipExporter';
@@ -20,6 +21,9 @@ function App() {
 
   // Lightbox state
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  // Bone editor state
+  const [boneEditorIndex, setBoneEditorIndex] = useState(null);
 
   // Progress states
   const [isExtracting, setIsExtracting] = useState(false);
@@ -156,6 +160,15 @@ function App() {
     setLightboxIndex(idx);
   }, []);
 
+  const handleOpenBoneEditor = useCallback((idx) => {
+    setLightboxIndex(null); // close lightbox if open
+    setBoneEditorIndex(idx);
+  }, []);
+
+  const handleCloseBoneEditor = useCallback(() => {
+    setBoneEditorIndex(null);
+  }, []);
+
   const handleDownload = useCallback(async () => {
     const selectedFrames = frames.filter((f) => selectedIndices.has(f.index));
     if (selectedFrames.length === 0) return;
@@ -267,6 +280,7 @@ function App() {
                     selectedIndices={selectedIndices}
                     onToggleFrame={handleToggleFrame}
                     onViewFrame={handleViewFrame}
+                    onScanBones={handleOpenBoneEditor}
                   />
                 </section>
               </>
@@ -292,6 +306,14 @@ function App() {
           currentIndex={lightboxIndex}
           onClose={handleCloseLightbox}
           onNavigate={handleNavigateLightbox}
+          onScanBones={handleOpenBoneEditor}
+        />
+      )}
+
+      {boneEditorIndex !== null && frames[boneEditorIndex] && (
+        <BoneEditor
+          frame={frames[boneEditorIndex]}
+          onClose={handleCloseBoneEditor}
         />
       )}
     </div>

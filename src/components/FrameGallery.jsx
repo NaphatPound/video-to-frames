@@ -1,6 +1,6 @@
 import FrameCard from './FrameCard';
 
-export default function FrameGallery({ frames, selectedIndices, onToggleFrame, onViewFrame }) {
+export default function FrameGallery({ frames, selectedIndices, onToggleFrame, onViewFrame, onScanBones }) {
     if (!frames || frames.length === 0) return null;
 
     return (
@@ -13,6 +13,7 @@ export default function FrameGallery({ frames, selectedIndices, onToggleFrame, o
                         isSelected={selectedIndices.has(frame.index)}
                         onToggle={() => onToggleFrame(frame.index)}
                         onView={() => onViewFrame(idx)}
+                        onScanBones={() => onScanBones(idx)}
                     />
                 ))}
             </div>

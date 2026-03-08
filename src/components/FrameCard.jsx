@@ -1,4 +1,4 @@
-export default function FrameCard({ frame, isSelected, onToggle, onView }) {
+export default function FrameCard({ frame, isSelected, onToggle, onView, onScanBones }) {
     const formatTime = (seconds) => {
         const m = Math.floor(seconds / 60);
         const s = Math.floor(seconds % 60);
@@ -9,6 +9,11 @@ export default function FrameCard({ frame, isSelected, onToggle, onView }) {
     const handleCheckboxClick = (e) => {
         e.stopPropagation();
         onToggle();
+    };
+
+    const handleBoneClick = (e) => {
+        e.stopPropagation();
+        onScanBones();
     };
 
     const handleViewClick = () => {
@@ -52,8 +57,20 @@ export default function FrameCard({ frame, isSelected, onToggle, onView }) {
                     </div>
                     <span className="frame-number">#{frame.index + 1}</span>
                 </div>
-                <span className="frame-time">{formatTime(frame.timestamp)}</span>
+                <div className="frame-meta-right">
+                    <button className="frame-bone-btn" onClick={handleBoneClick} title="Scan Bones">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="5" r="3" />
+                            <line x1="12" y1="8" x2="12" y2="16" />
+                            <line x1="8" y1="12" x2="16" y2="12" />
+                            <line x1="12" y1="16" x2="8" y2="22" />
+                            <line x1="12" y1="16" x2="16" y2="22" />
+                        </svg>
+                    </button>
+                    <span className="frame-time">{formatTime(frame.timestamp)}</span>
+                </div>
             </div>
         </div>
     );
 }
+
